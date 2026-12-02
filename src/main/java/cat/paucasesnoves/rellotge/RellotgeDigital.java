@@ -10,10 +10,15 @@ import javax.swing.Timer;
 
 public class RellotgeDigital extends JLabel implements Serializable, ActionListener {
     private final SimpleDateFormat format24 = new SimpleDateFormat("HH:mm:ss");
+    private final SimpleDateFormat format12 = new SimpleDateFormat("hh:mm:ss a");
+
+    private boolean format24h;
 
     private final Timer timer;
 
     public RellotgeDigital() {
+        format24h = true;
+
         actualitzarHora();
 
         timer = new Timer(1000, this);
@@ -27,6 +32,19 @@ public class RellotgeDigital extends JLabel implements Serializable, ActionListe
 
     private void actualitzarHora() {
         Date ara = new Date();
-        setText(format24.format(ara));
+        if (format24h) {
+            setText(format24.format(ara));
+        } else {
+            setText(format12.format(ara));
+        }
+    }
+
+    public boolean isFormat24h() {
+        return format24h;
+    }
+
+    public void setFormat24h(boolean format24h) {
+        this.format24h = format24h;
+        actualitzarHora();
     }
 }
