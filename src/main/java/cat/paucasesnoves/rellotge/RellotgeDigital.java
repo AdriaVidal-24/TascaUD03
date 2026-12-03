@@ -4,6 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.Serializable;
 import java.text.SimpleDateFormat;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Date;
 import javax.swing.JLabel;
@@ -38,6 +39,7 @@ public class RellotgeDigital extends JLabel implements Serializable, ActionListe
     @Override
     public void actionPerformed(ActionEvent e) {
         actualitzarHora();
+        comprovarAlarma();
     }
 
     private void actualitzarHora() {
@@ -46,6 +48,22 @@ public class RellotgeDigital extends JLabel implements Serializable, ActionListe
             setText(format24.format(ara));
         } else {
             setText(format12.format(ara));
+        }
+    }
+
+    private void comprovarAlarma() {
+        LocalTime ara = LocalTime.now();
+        if (alarmaActiva
+                && ara.getHour() == horaAlarma
+                && ara.getMinute() == minutAlarma) {
+            dispararAlarma();
+        }
+    }
+
+    private void dispararAlarma() {
+        AlarmaEvent event = new AlarmaEvent(this, missatgeAlarma);
+        for (AlarmaListener l : new ArrayList<>(listeners)) {
+            l.alarmaActivada(event);
         }
     }
 
