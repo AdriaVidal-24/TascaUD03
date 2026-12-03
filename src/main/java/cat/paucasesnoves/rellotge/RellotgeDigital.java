@@ -13,11 +13,19 @@ public class RellotgeDigital extends JLabel implements Serializable, ActionListe
     private final SimpleDateFormat format12 = new SimpleDateFormat("hh:mm:ss a");
 
     private boolean format24h;
+    private boolean alarmaActiva;
+    private int horaAlarma;
+    private int minutAlarma;
+    private String missatgeAlarma;
 
     private final Timer timer;
 
     public RellotgeDigital() {
         format24h = true;
+        alarmaActiva = false;
+        horaAlarma = 0;
+        minutAlarma = 0;
+        missatgeAlarma = "Alarma!";
 
         actualitzarHora();
 
@@ -46,5 +54,37 @@ public class RellotgeDigital extends JLabel implements Serializable, ActionListe
     public void setFormat24h(boolean format24h) {
         this.format24h = format24h;
         actualitzarHora();
+    }
+
+    public boolean isAlarmaActiva() {
+        return alarmaActiva;
+    }
+
+    public void setAlarmaActiva(boolean alarmaActiva) {
+        this.alarmaActiva = alarmaActiva;
+    }
+
+    public int getHoraAlarma() {
+        return horaAlarma;
+    }
+
+    public void setHoraAlarma(int horaAlarma) {
+        this.horaAlarma = horaAlarma;
+    }
+
+    public int getMinutAlarma() {
+        return minutAlarma;
+    }
+
+    public void setMinutAlarma(int minutAlarma) {
+        this.minutAlarma = minutAlarma;
+    }
+
+    public String getMissatgeAlarma() {
+        return missatgeAlarma;
+    }
+
+    public void setMissatgeAlarma(String missatgeAlarma) {
+        this.missatgeAlarma = missatgeAlarma;
     }
 }
