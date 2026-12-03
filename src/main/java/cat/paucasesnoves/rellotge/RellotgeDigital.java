@@ -22,6 +22,7 @@ public class RellotgeDigital extends JLabel implements Serializable, ActionListe
 
     private final Timer timer;
     private final ArrayList<AlarmaListener> listeners = new ArrayList<>();
+    private boolean alarmaJaDisparada;
 
     public RellotgeDigital() {
         format24h = true;
@@ -53,10 +54,15 @@ public class RellotgeDigital extends JLabel implements Serializable, ActionListe
 
     private void comprovarAlarma() {
         LocalTime ara = LocalTime.now();
-        if (alarmaActiva
+        boolean esHora = alarmaActiva
                 && ara.getHour() == horaAlarma
-                && ara.getMinute() == minutAlarma) {
+                && ara.getMinute() == minutAlarma;
+
+        if (esHora && !alarmaJaDisparada) {
+            alarmaJaDisparada = true;
             dispararAlarma();
+        } else if (!esHora) {
+            alarmaJaDisparada = false;
         }
     }
 
@@ -90,6 +96,7 @@ public class RellotgeDigital extends JLabel implements Serializable, ActionListe
 
     public void setAlarmaActiva(boolean alarmaActiva) {
         this.alarmaActiva = alarmaActiva;
+        alarmaJaDisparada = false;
     }
 
     public int getHoraAlarma() {
@@ -97,7 +104,10 @@ public class RellotgeDigital extends JLabel implements Serializable, ActionListe
     }
 
     public void setHoraAlarma(int horaAlarma) {
-        this.horaAlarma = horaAlarma;
+        if (horaAlarma >= 0 && horaAlarma <= 23) {
+            this.horaAlarma = horaAlarma;
+            alarmaJaDisparada = false;
+        }
     }
 
     public int getMinutAlarma() {
@@ -105,7 +115,10 @@ public class RellotgeDigital extends JLabel implements Serializable, ActionListe
     }
 
     public void setMinutAlarma(int minutAlarma) {
-        this.minutAlarma = minutAlarma;
+        if (minutAlarma >= 0 && minutAlarma <= 59) {
+            this.minutAlarma = minutAlarma;
+            alarmaJaDisparada = false;
+        }
     }
 
     public String getMissatgeAlarma() {
