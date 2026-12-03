@@ -4,6 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.Serializable;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import javax.swing.JLabel;
 import javax.swing.Timer;
@@ -19,6 +20,7 @@ public class RellotgeDigital extends JLabel implements Serializable, ActionListe
     private String missatgeAlarma;
 
     private final Timer timer;
+    private final ArrayList<AlarmaListener> listeners = new ArrayList<>();
 
     public RellotgeDigital() {
         format24h = true;
@@ -45,6 +47,14 @@ public class RellotgeDigital extends JLabel implements Serializable, ActionListe
         } else {
             setText(format12.format(ara));
         }
+    }
+
+    public void addAlarmaListener(AlarmaListener l) {
+        listeners.add(l);
+    }
+
+    public void removeAlarmaListener(AlarmaListener l) {
+        listeners.remove(l);
     }
 
     public boolean isFormat24h() {
