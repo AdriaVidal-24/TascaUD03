@@ -32,6 +32,11 @@ public class FormulariProva extends javax.swing.JFrame {
         rellotgeDigital1.setFont(new java.awt.Font("Segoe UI", 1, 36));
         rellotgeDigital1.setFormat24h(false);
         rellotgeDigital1.setMissatgeAlarma("L'alarma ha sonat!");
+        rellotgeDigital1.addAlarmaListener(new cat.paucasesnoves.rellotge.AlarmaListener() {
+            public void alarmaActivada(cat.paucasesnoves.rellotge.AlarmaEvent evt) {
+                rellotgeDigital1AlarmaActivada(evt);
+            }
+        });
 
         jCheckBoxFormat24.setText("Format de 24 hores");
         jCheckBoxFormat24.addActionListener(new java.awt.event.ActionListener() {
@@ -126,6 +131,13 @@ public class FormulariProva extends javax.swing.JFrame {
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void rellotgeDigital1AlarmaActivada(cat.paucasesnoves.rellotge.AlarmaEvent evt) {//GEN-FIRST:event_rellotgeDigital1AlarmaActivada
+        JOptionPane.showMessageDialog(this, evt.getMissatge(), "Alarma",
+                JOptionPane.INFORMATION_MESSAGE);
+        rellotgeDigital1.setAlarmaActiva(false);
+        jLabelInfo.setText("Cap alarma programada");
+    }//GEN-LAST:event_rellotgeDigital1AlarmaActivada
 
     private void jCheckBoxFormat24ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxFormat24ActionPerformed
         rellotgeDigital1.setFormat24h(jCheckBoxFormat24.isSelected());

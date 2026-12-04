@@ -95,6 +95,9 @@
         <Property name="format24h" type="boolean" value="false"/>
         <Property name="missatgeAlarma" type="java.lang.String" value="L&apos;alarma ha sonat!"/>
       </Properties>
+      <Events>
+        <EventHandler event="alarmaActivada" listener="cat.paucasesnoves.rellotge.AlarmaListener" parameters="cat.paucasesnoves.rellotge.AlarmaEvent" handler="rellotgeDigital1AlarmaActivada"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JCheckBox" name="jCheckBoxFormat24">
       <Properties>
