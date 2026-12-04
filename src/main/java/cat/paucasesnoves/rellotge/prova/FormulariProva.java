@@ -1,5 +1,6 @@
 package cat.paucasesnoves.rellotge.prova;
 
+import java.time.LocalTime;
 import javax.swing.JOptionPane;
 
 public class FormulariProva extends javax.swing.JFrame {
@@ -8,6 +9,10 @@ public class FormulariProva extends javax.swing.JFrame {
     public FormulariProva() {
         initComponents();
         jCheckBoxFormat24.setSelected(rellotgeDigital1.isFormat24h());
+        LocalTime properMinut = LocalTime.now().plusMinutes(1);
+        jSpinnerHora.setValue(properMinut.getHour());
+        jSpinnerMinut.setValue(properMinut.getMinute());
+        jButtonProgramarActionPerformed(null);
     }
 
     @SuppressWarnings("unchecked")
